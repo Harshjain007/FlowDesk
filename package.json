@@ -1,0 +1,39 @@
+{
+    "name": "flowdesk",
+    "private": true,
+    "version": "1.0.0",
+    "description": "An application for all the task managements in an organisation.",
+    "main": "index.js",
+    "scripts": {
+        "dev": "npm run dev --workspace=backend",
+        "dev:backend": "npm run dev --workspace=backend",
+        "dev:frontend": "npm run dev --workspace=frontend",
+        "build": "npm run build --workspaces",
+        "lint": "npm run lint --workspaces",
+        "format": "prettier . --write",
+        "prepare": "husky"
+    },
+    "lint-staged": {
+        "backend/**/*.{ts,js}": [
+            "npm --workspace backend run lint:fix",
+            "prettier --write"
+        ],
+        "frontend/**/*.{ts,tsx,js,jsx}": [
+            "npm --workspace frontend run lint:fix",
+            "prettier --write"
+        ],
+        "*.{json,md,yml,yaml}": [
+            "prettier --write"
+        ]
+    },
+    "author": "",
+    "license": "ISC",
+    "workspaces": [
+        "frontend",
+        "backend",
+        "shared"
+    ],
+    "devDependencies": {
+        "eslint": "10.6.0"
+    }
+}
